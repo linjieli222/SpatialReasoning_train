@@ -14,7 +14,7 @@ BASE=/gpfs/scrubbed/krishna/linjli/bagel_debug_output/tifa_v3_td_path_cot_l64/vc
 MODEL=/gpfs/scrubbed/linjli/hf_cache/BAGEL-7B-MoT
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 cd /gpfs/home/linjli/source/SpatialReasoning_train
 

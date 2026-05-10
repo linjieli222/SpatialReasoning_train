@@ -14,7 +14,7 @@ CKPT=${1:?Usage: sbatch eval_vcot_4gpu.slurm <ckpt_path> <subset>}
 SUBSET=${2:?Usage: sbatch eval_vcot_4gpu.slurm <ckpt_path> <subset>}
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 cd /gpfs/home/linjli/source/SpatialReasoning_train
 source scripts/preflight.sh

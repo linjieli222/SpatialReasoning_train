@@ -21,10 +21,10 @@ When the user asks to 'check' or 'inspect' a specific file, check EXACTLY that f
 ## Python Environment
 When running Python commands, use the python binary directly:
 ```
-/gpfs/projects/krishna/envs/thinkmorph/bin/python3
+/gpfs/projects/krishna/linjli/envs/thinkmorph/bin/python3
 ```
 There is no `activate` script — use the full path to the binary.
-In Slurm scripts, use `module load conda && conda activate /gpfs/projects/krishna/envs/thinkmorph`.
+In Slurm scripts, use `module load conda && conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph`.
 
 ## Cluster: Tillicum (UW HPC)
 - Home: `/gpfs/home/linjli/` (10GB quota — don't store large files)

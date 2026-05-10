@@ -2,7 +2,7 @@
 # Regenerate all visualization HTMLs with corrected scoring
 set -e
 
-PYTHON=/gpfs/projects/krishna/envs/thinkmorph/bin/python3
+PYTHON=/gpfs/projects/krishna/linjli/envs/thinkmorph/bin/python3
 SCRIPT=/gpfs/home/linjli/source/SpatialReasoning_train/scripts/visualize_eval.py
 OUTDIR=/gpfs/scrubbed/krishna/linjli/bagel_eval
 BASE=/gpfs/scrubbed/krishna/linjli/bagel_debug_output

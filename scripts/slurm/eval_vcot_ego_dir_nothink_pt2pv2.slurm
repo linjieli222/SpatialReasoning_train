@@ -13,7 +13,7 @@
 BASE=/gpfs/scrubbed/krishna/linjli/bagel_debug_output/tifa_v3_td_ego_dir_vcot_l32/vcot_td_ego_dir_8gpu
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 export HF_HOME=/gpfs/scrubbed/linjli/hf_cache
 

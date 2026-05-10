@@ -18,7 +18,7 @@ TRAIN_SCRIPT=${1:?Usage: sbatch train_tifa_v3.slurm <training_script.sh>}
 mkdir -p slurm_logs
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 cd /gpfs/home/linjli/source/SpatialReasoning_train
 

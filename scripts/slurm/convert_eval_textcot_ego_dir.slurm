@@ -15,7 +15,7 @@ MODEL=/gpfs/scrubbed/linjli/hf_cache/BAGEL-7B-MoT
 SUBSETS="AI2ThorPT2P_td_ego_dir AI2ThorSV_td_ego_dir"
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 export HF_HOME=/gpfs/scrubbed/linjli/hf_cache
 

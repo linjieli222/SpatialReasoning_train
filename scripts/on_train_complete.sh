@@ -24,7 +24,7 @@ EVAL_DIR="/gpfs/home/linjli/source/SpatialReasoning_Eval"
 BASE_MODEL="/gpfs/scrubbed/linjli/hf_cache/BAGEL-7B-MoT"
 EVAL_OUTPUT_BASE="/gpfs/scrubbed/krishna/linjli/bagel_eval"
 SLURM_LOG_DIR="/gpfs/home/linjli/slurm_logs"
-CONDA_ENV="/gpfs/projects/krishna/envs/thinkmorph"
+CONDA_ENV="/gpfs/projects/krishna/linjli/envs/thinkmorph"
 
 # --- Validate inputs ---
 if [ -z "${TRAINLOG_CHECKPOINT:-}" ]; then

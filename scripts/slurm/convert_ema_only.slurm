@@ -15,7 +15,7 @@ EXTRA_FLAGS=${3:-}
 MODEL=/gpfs/scrubbed/linjli/hf_cache/BAGEL-7B-MoT
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 cd /gpfs/home/linjli/source/SpatialReasoning_train
 

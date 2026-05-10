@@ -5,7 +5,7 @@
 WATCH_DIR="/gpfs/projects/krishna/linjli/bagel_example/editing/tifa_train_v3_td_path_arrow_answer_only"
 WATCH_FILE="$WATCH_DIR/chunk_4.parquet"
 SCRIPT="/gpfs/home/linjli/source/SpatialReasoning_train/data_processing/transform_tifa_train_v3.py"
-PYTHON="/gpfs/projects/krishna/envs/thinkmorph/bin/python"
+PYTHON="/gpfs/projects/krishna/linjli/envs/thinkmorph/bin/python"
 
 export HF_HOME=/gpfs/scrubbed/linjli/hf_cache
 

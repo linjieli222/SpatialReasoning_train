@@ -14,7 +14,7 @@ CKPT=${1:?Usage: sbatch eval_vcot.slurm <ckpt_path> <subset>}
 SUBSET=${2:?Usage: sbatch eval_vcot.slurm <ckpt_path> <subset>}
 
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 export HF_HOME=/gpfs/scrubbed/linjli/hf_cache
 

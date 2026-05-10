@@ -9,7 +9,7 @@ export AZURE_OPENAI_DEPLOYMENT="gpt-5"
 export HF_HOME=/gpfs/scrubbed/linjli/hf_cache
 
 WORK_DIR=/gpfs/scrubbed/krishna/linjli/bagel_debug_output/azure_gpt_eval
-PYTHON=/gpfs/projects/krishna/envs/thinkmorph/bin/python
+PYTHON=/gpfs/projects/krishna/linjli/envs/thinkmorph/bin/python
 LOG_DIR=/gpfs/scrubbed/krishna/linjli/bagel_debug_output/azure_gpt_eval/logs
 mkdir -p ${LOG_DIR}
 

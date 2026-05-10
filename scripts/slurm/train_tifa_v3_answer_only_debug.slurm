@@ -15,7 +15,7 @@ mkdir -p slurm_logs
 
 # Load conda environment
 module load conda
-conda activate /gpfs/projects/krishna/envs/thinkmorph
+conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
 # Set working directory
 cd /gpfs/home/linjli/source/SpatialReasoning_train
