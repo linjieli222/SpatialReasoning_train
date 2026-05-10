@@ -71,3 +71,12 @@ process_run \
 process_run \
     /gpfs/scrubbed/krishna/linjli/bagel_debug_output/tifa_v3_td_ego_dir_mixed_from_vcot/mixed_from_vcot_s2k_td_ego_dir_8gpu \
     mfv2k
+
+# Mixed-ratio ablations from VCoT s2k (2026-05-10)
+process_run \
+    /gpfs/scrubbed/krishna/linjli/bagel_debug_output/tifa_v3_td_ego_dir_mixed_from_vcot_v1to2/mixed_v1to2_from_vcot_s2k_td_ego_dir_8gpu \
+    mfv2k_v1to2
+
+process_run \
+    /gpfs/scrubbed/krishna/linjli/bagel_debug_output/tifa_v3_td_ego_dir_mixed_from_vcot_v2to1/mixed_v2to1_from_vcot_s2k_td_ego_dir_8gpu \
+    mfv2k_v2to1
