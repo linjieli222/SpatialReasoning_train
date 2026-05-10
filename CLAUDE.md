@@ -8,6 +8,13 @@ When the user asks to 'check' or 'inspect' a specific file, check EXACTLY that f
 - Preferred storage tiers: /tmp or $SCRATCH for caches, /projects for persistent outputs, scrubbed storage for intermediate results.
 - Use `uv` instead of `pip` for Python package management.
 
+## Login-node Memory Safety (Tillicum)
+- The per-user cgroup on `tillicum-login01` is hard-capped at ~12.8 GiB (`memory.max` on `/sys/fs/cgroup/user.slice/user-$(id -u).slice`). Exceeding it triggers an OOM kill that takes out *any* process in the user slice — including Claude Code itself. This has happened (2026-05-10).
+- **Never run `azcopy` directly on the login node.** Use `~/scripts/restore_from_azure.sh` (interactive) or `~/scripts/sync_to_azure.sh` (cron). Both cap `AZCOPY_BUFFER_GB=4` and `AZCOPY_CONCURRENCY_VALUE=16` (Balanced preset); the interactive one also runs azcopy inside its own `systemd-run --user --scope -p MemoryMax=6G -p MemoryHigh=5G` sub-cgroup so a runaway azcopy dies alone instead of taking claude with it. Leaves ~5 GiB of cgroup headroom for claude and other processes.
+- **Never run more than one azcopy at a time.** The restore script enforces this with `pgrep`; ad-hoc invocations must check `pgrep -u $USER -x azcopy` first.
+- **Any other login-node command expected to use >1 GiB RAM** (large pandas loads, model conversion, big data crunching) should run under `systemd-run --user --scope -p MemoryMax=<N>G -- <cmd>` or, better, inside a Slurm job. Slurm jobs have their own memory accounting and do not count against the user cgroup.
+- Spot-check usage: `cat /sys/fs/cgroup/user.slice/user-$(id -u).slice/memory.current`. If it's already >8 GiB, close stale shells/claudes before launching anything heavy.
+
 ## Git Workflow
 - Before running `git push`, verify there are actually staged/committed changes to push. Never assume changes exist.
 - Use `id_rsa` for SSH keys, not `id_ed25519`.
