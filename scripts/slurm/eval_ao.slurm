@@ -17,6 +17,7 @@ SUBSET=${2:?Usage: sbatch eval_ao.slurm <ckpt_path> <subset>}
 module load conda
 conda activate /gpfs/projects/krishna/linjli/envs/thinkmorph
 
+export PYTHONNOUSERSITE=1
 export HF_HOME=/gpfs/scrubbed/linjli/hf_cache
 
 cd /gpfs/home/linjli/source/SpatialReasoning_train
