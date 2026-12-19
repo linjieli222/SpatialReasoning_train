@@ -19,27 +19,37 @@
 | s2k  | 64.60%  | 65.49%       | 61.06%         | 43.36%          |
 | s3k  | **70.80%** | 69.03%    | 69.03%         | 44.25%          |
 | s4k  | 69.03%  | 69.03%       | **70.80%**     | 52.21%          |
-| s5k  | **70.80%** | **70.80%** | 69.03%         | **54.87%**      |
+| s5k  | 70.80%     | 70.80%     | 69.03%         | **54.87%**      |
+| s6k  | **72.57%** | 69.91%     | —              | —               |
 
-### td_path (n=169) — Nothink only
+### td_path (n=169) — Nothink
 
-| Step | Accuracy |
-|------|----------|
-| s1k  | 31.95%   |
-| s2k  | 49.70%   |
-| s3k  | 60.36%   |
-| s4k  | 62.13%   |
-| s5k  | **63.31%** |
+| Step | Nothink | Nothink_VCoT |
+|------|---------|--------------|
+| s1k  | 31.95%  | —            |
+| s2k  | 49.70%  | —            |
+| s3k  | 60.36%  | —            |
+| s4k  | 62.13%  | —            |
+| s5k  | 63.31%  | —            |
+| s6k  | **65.09%** | 65.09%    |
 
-### td_path_arrow (n=171) — Nothink only
+### td_path_arrow (n=171) — Nothink
 
-| Step | Accuracy |
-|------|----------|
-| s1k  | 33.92%   |
-| s2k  | 50.88%   |
-| s3k  | 60.23%   |
-| s4k  | **63.16%** |
-| s5k  | 61.40%   |
+| Step | Nothink | Nothink_VCoT |
+|------|---------|--------------|
+| s1k  | 33.92%  | —            |
+| s2k  | 50.88%  | —            |
+| s3k  | 60.23%  | —            |
+| s4k  | 63.16%  | —            |
+| s5k  | 61.40%  | —            |
+| s6k  | **61.40%** | 61.40%    |
+
+### RealPT — Nothink (s6k)
+
+| Subset | Accuracy |
+|--------|----------|
+| RealPT td_path (n=174) | 45.40% |
+| RealPT td_path_arrow (n=158) | 59.49% |
 
 ## TextCoT (text chain-of-thought)
 
@@ -56,7 +66,7 @@
 | s7k  | —                        | —                       | 63.22%                    | 63.53%                   | **53.0%**            | 48.0%               |
 | s8k  | 53.98%                   | 50.44%                  | 65.65%                    | 65.35%                   | 53.0%                | 43.0%               |
 | s9k  | —                        | —                       | 65.05%                    | 61.09%                   | **55.0%**            | 46.0%               |
-| s10k | —                        | —                       | 62.92%                    | 65.96%                   | 64.0%                | —                   |
+| s10k | —                        | —                       | 62.92%                    | 65.96%                   | 64.0%                | 52.0%               |
 
 ### td_path — s5k
 
@@ -70,7 +80,7 @@
 | Subset | AO/Think | Nothink |
 |--------|----------|---------|
 | PT2PV2 (n=171) | 47.95% | 49.71% |
-| RealPT (n=158) | 51.27% | — |
+| RealPT (n=158) | 51.27% | 53.80% |
 
 ## MMCoT (multi-modal chain-of-thought)
 
@@ -100,6 +110,22 @@
 | s7k  | 0.0%                   | 50.44%                  | **64.44%**               | 77.0%               |
 | s8k  | —                      | —                       | 61.70%                   | —                   |
 
+### Imagegen RealPT (s7k)
+
+| Subset | Accuracy |
+|--------|----------|
+| RealPT td_path (n=174) | 25.29% |
+| RealPT td_path_arrow (n=158) | 27.22% |
+
+### Nothink s2k — td_path / td_path_arrow
+
+| Subset | Nothink |
+|--------|---------|
+| PT2PV2 td_path (n=169) | 43.20% |
+| PT2PV2 td_path_arrow (n=171) | 42.69% |
+| RealPT td_path (n=174) | 46.55% |
+| RealPT td_path_arrow (n=158) | 68.35% |
+
 ### Answeronly eval (bagel_mot_answeronly) — PT2PV2
 
 Note: `bagel_mot_answeronly` = think=False, understanding_output=True, vae_input=True, extra_instruction="Do not think or generate any images."
@@ -107,6 +133,10 @@ Note: `bagel_mot_answeronly` = think=False, understanding_output=True, vae_input
 | Step | td_ego_dir (n=113) | td_path (n=169) | td_path_arrow (n=171) |
 |------|--------------------|-----------------|----------------------|
 | s2k  | 15.93%             | 44.38%          | 46.78%               |
+
+| Step | RealPT td_path (n=174) | RealPT td_path_arrow (n=158) |
+|------|------------------------|------------------------------|
+| s2k  | 51.72%                 | 72.78%                       |
 
 s2k td_ego_dir is very low (15.93%) because the model ignores the answer-only prompt and generates `<think>` tags + `<image_start>` tokens, rarely producing an `<answer>` tag.
 
@@ -160,15 +190,17 @@ s2k td_ego_dir is very low (15.93%) because the model ignores the answer-only pr
 
 ## Key Observations
 
-1. **Mixed training best**: 70.80% (nothink s3k/s5k) on td_ego_dir — close to AO ego_dir baseline (73.45%) while retaining image generation capability
+1. **Mixed s6k new best**: 72.57% nothink on td_ego_dir — closest to AO ego_dir baseline (73.45%) while retaining image gen; also best td_path (65.09%) surpassing AO baseline (61.54%)
 2. **Nothink_VCoT converges to nothink**: early boost at s1k (53.10% vs 38.94%, +14%), gap closes by s3k, and both reach 70.80% at s5k — VAE input encoding helps early but doesn't matter long-term
 3. **Mixed imagegen improves later**: s4k (52.21%) and s5k (54.87%) are best, suggesting image gen quality improves with more training
 4. **MSE2 nothink collapses**: drops to 0.88% by s5k — high image loss weight destroys text reasoning
 5. **Pure VCoT nothink collapses at s7k**: 0.0% — extended VCoT training loses text-only ability; imagegen drops from 64.44% (PT2P v1) to 50.44% (PT2PV2) showing bias dependence
-6. **Mixed prevents collapse**: maintains ~70% nothink through s3k-s5k while imagegen stays ~44-55%
+6. **Mixed prevents collapse**: nothink improves steadily s1k→s6k (38.94%→72.57%) with no sign of degradation
 7. **MMCoT steadily improves**: 33.63% → 62.83% nothink over s1k-s5k on PT2PV2, still below mixed (70.80%) but trending up
 8. **TextCoT AO/Think > Nothink**: AO (think=True) consistently beats nothink on PT2PV2 (57.52% vs 46.02% at s4k), showing text thinking helps
 9. **TextCoT peaks at s4k-s5k then declines**: PT2PV2 AO peaks at 57.52% (s4k) then drops to 53.98% (s8k); PT2P v1 at 67.78% (s5k); SV climbs to 64% at s10k
 10. **TextCoT td_path weak**: s5k AO 47.93%, nothink 42.60% on PT2PV2 — model trained on ego_dir doesn't transfer well to path tasks
 11. **MMCoT s6k diverges**: PT2PV2 drops to 59.29% (from 62.83%), PT2P v1 peaks at 71.43%, SV drops to 48.0% (from 51.0%) — overfitting to v1 distribution while degrading on debiased/SV
-12. **Prefill v2 s7k ema**: 86.73% on PT2PV2 — upper bound when GT sideview is given
+12. **VCoT s7k imagegen RealPT very low**: td_path 25.29%, td_path_arrow 27.22% — imagegen fails on real photos
+13. **Nothink_VCoT = Nothink on td_path**: at s6k both give identical 65.09%/61.40% — VAE input encoding adds nothing for path tasks
+14. **Prefill v2 s7k ema**: 86.73% on PT2PV2 — upper bound when GT sideview is given
